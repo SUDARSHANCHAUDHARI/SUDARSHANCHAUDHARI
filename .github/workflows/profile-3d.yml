@@ -54,7 +54,7 @@ jobs:
         run: python3 scripts/build_mission_cards.py profile-3d-contrib/missions --stars
 
       - name: Publish to output-3d branch
-        uses: crazy-max/ghaction-github-pages@1d6ee9b181a81033a16bd707a1401afa978daab4 # v5.0.0
+        uses: crazy-max/ghaction-github-pages@80cf0dddcbee30a0e5f9da6af0402c3aef8d1856 # v5.1.0
         with:
           target_branch: output-3d
           build_dir: profile-3d-contrib
