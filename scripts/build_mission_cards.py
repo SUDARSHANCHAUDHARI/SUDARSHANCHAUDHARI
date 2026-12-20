@@ -68,7 +68,7 @@ MISSIONS = [
     ("BarStripeLab", "https://github.com/SUDARSHANCHAUDHARI/BarStripeLab", "SUDARSHANCHAUDHARI/BarStripeLab",
      "Free in-browser barcode generator that shapes EAN, UPC and Code 128 codes while keeping them scannable — GS1 sizing, decode checks and exact-size SVG/PDF export (live)", "TypeScript"),
     # No repo: a hosted site, so it shows a globe rather than a star count.
-    ("MyWindChimes", "https://mywindchimes.sudarshantechlabs.com", None,
+    ("MyWindChimes", "https://mywindchimes-web.sudarshantechlabs.com", None,
      "Interactive wind chimes from seven Asian countries on handmade paper — photoreal chime tops, a physics-driven curtain of each country's script, crossfading journeys and procedural sound (live)", "Web"),
 ]
 
