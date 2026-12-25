@@ -21,6 +21,7 @@ import pathlib
 
 RED, EMBER, GLOW = "#ff2e4d", "#ff8a3d", "#ff6b7d"
 MARK = 'class="fx"'
+ATTR_QUOTE = {'"': "&quot;"}  # escape() leaves " alone; pass this for text inside an attribute
 
 
 def size(svg):
@@ -177,7 +178,7 @@ def image_svg(data_uri, w, h, title, desc, photo=True, glitch=False, crop=None):
     cx, cy, cw, ch = crop or (0, 0, w, h)
     at = f'x="{cx}" y="{cy}" ' if crop else ""
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{cx} {cy} {cw} {ch}" width="{cw}" height="{ch}" role="img" '
-           f'aria-label="{escape(desc)}">\n<title>{escape(title)}</title>\n<desc>{escape(desc)}</desc>\n'
+           f'aria-label="{escape(desc, ATTR_QUOTE)}">\n<title>{escape(title)}</title>\n<desc>{escape(desc)}</desc>\n'
            f'<defs><clipPath id="fx-clip"><rect {at}width="{cw}" height="{ch}" rx="6"/></clipPath><style>{IMAGE_CSS}</style></defs>\n'
            f'<g clip-path="url(#fx-clip)"><image id="fx-img"{zoom} width="{w}" height="{h}" preserveAspectRatio="xMidYMid slice" '
            f'href="{data_uri}"/>{ghost}</g>\n</svg>\n')
