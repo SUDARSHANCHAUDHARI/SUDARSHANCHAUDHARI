@@ -31,7 +31,7 @@ import urllib.error
 import urllib.request
 from xml.sax.saxutils import escape
 
-from fx import add_fx, underlay, data_uri, IMG, MISSIONS_IMAGE
+from fx import add_fx, underlay, data_uri, IMG, MISSIONS_IMAGE, ATTR_QUOTE
 
 BG, NAME, DESC = "#050102", "#ff2e4d", "#fff1f2"
 PILL, PILL_TEXT, BORDER = "#7a1424", "#ffb3bc", "#3a0d14"
@@ -138,7 +138,7 @@ def star_counts(out, fetch):
 
 
 def shell(h, title, desc, fonts, body):
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {h}" width="{W}" height="{h}" role="img" aria-label="{escape(desc)}">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {h}" width="{W}" height="{h}" role="img" aria-label="{escape(desc, ATTR_QUOTE)}">
 <title>{escape(title)}</title>
 <desc>{escape(desc)}</desc>
 <defs><style>
@@ -210,7 +210,7 @@ NARROW_BREAK = 520      # the <source media> breakpoint the README uses
 
 
 def narrow_shell(h, title, desc, fonts, body):
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {NARROW_W} {h}" width="{NARROW_W}" height="{h}" role="img" aria-label="{escape(desc)}">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {NARROW_W} {h}" width="{NARROW_W}" height="{h}" role="img" aria-label="{escape(desc, ATTR_QUOTE)}">
 <title>{escape(title)}</title>
 <desc>{escape(desc)}</desc>
 <defs><style>

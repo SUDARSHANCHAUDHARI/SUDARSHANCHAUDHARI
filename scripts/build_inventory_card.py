@@ -12,7 +12,7 @@ from xml.sax.saxutils import escape
 
 from fx import card_backdrop, sweep, fit_to_frame
 
-SIMPLE_ICONS = "16.37.0"
+SIMPLE_ICONS = "16.38.0"
 TOOLS = [("kotlin", "Kotlin", "MOBILE"), ("jetpackcompose", "Jetpack Compose", "MOBILE"), ("android", "Android", "MOBILE"),
          ("typescript", "TypeScript", "WEB"), ("react", "React", "WEB"), ("nextdotjs", "Next.js", "WEB"),
          ("python", "Python", "SYSTEMS"), ("rust", "Rust", "SYSTEMS"), ("sqlite", "SQLite", "DATA"),

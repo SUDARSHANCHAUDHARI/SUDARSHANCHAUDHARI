@@ -7,7 +7,7 @@ Reads the embedded @font-face block from hero.svg so every card carries the same
 import sys, re, textwrap, pathlib
 from xml.sax.saxutils import escape
 
-from fx import BACKDROPS, IMG, JOIN_IMAGE, add_embers, backdrop, card_backdrop, data_uri, sweep, fit_to_frame
+from fx import BACKDROPS, IMG, JOIN_IMAGE, add_embers, backdrop, card_backdrop, data_uri, sweep, fit_to_frame, ATTR_QUOTE
 
 if len(sys.argv) < 2:
     sys.exit("build_text_cards.py: usage: build_text_cards.py <cards-dir>")
@@ -35,7 +35,7 @@ def frame(name, h, label, right, body, desc, extra_css="", pw=WIDE):
     fits = pw == WIDE or 76 + (len(label) + 4) * 11.6 + 24 < r - 36 - len(right) * 9.56
     head = (f'<text x="{r - 36}" y="49" class="mono" font-size="14" fill="{MUTED}" text-anchor="end" letter-spacing="2">{escape(right)}</text>\n'
             if right and fits else "")
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {cw} {h}" width="{cw}" height="{h}" role="img" aria-label="{escape(desc)}">
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {cw} {h}" width="{cw}" height="{h}" role="img" aria-label="{escape(desc, ATTR_QUOTE)}">
 <title>{escape(label.title())}</title>
 <desc>{escape(desc)}</desc>
 <defs>

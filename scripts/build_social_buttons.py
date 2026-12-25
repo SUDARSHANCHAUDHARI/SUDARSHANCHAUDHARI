@@ -10,7 +10,7 @@ import sys
 from xml.sax.saxutils import escape
 
 from build_inventory_card import icon_path
-from fx import sweep
+from fx import sweep, ATTR_QUOTE
 
 W, H = 240, 56
 RED, PANEL, TEXT = "#ff2e4d", "#140306", "#fff1f2"
@@ -28,7 +28,7 @@ def button(label, path):
     else:
         icon = (f'<rect x="22" y="16" width="24" height="24" rx="4" fill="{RED}"/>'
                 f'<text x="34" y="33.5" font-family="{SANS}" font-size="13" font-weight="800" fill="{PANEL}" text-anchor="middle">in</text>')
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="{escape(label)}">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="{escape(label, ATTR_QUOTE)}">
 <title>{escape(label)}</title>
 <defs><style>.frame{{fill:{PANEL};stroke:{RED};stroke-width:2;animation:pulse 3s ease-in-out infinite}}
 @keyframes pulse{{0%,100%{{stroke-opacity:.55}}50%{{stroke-opacity:1}}}}
