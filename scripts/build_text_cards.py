@@ -296,8 +296,8 @@ cards.joinpath("skills-narrow.svg").write_text(frame("skills", y + 22, "SKILLS",
 abilities = ["⚙ Quality Engineering & Test Automation", "◈ AI Systems & Automation", "▣ Mobile & Cross-Platform Applications",
              "◎ Web Applications & Platforms", "⌘ Developer Tooling & CLI Engineering", "◆ Cybersecurity & Observability",
              "▤ Digital Signage & Device Platforms"]
-langs = [("HTML", 44, RED), ("TypeScript", 42, "#b3122e"), ("Python", 34, "#ff8a3d"), ("JavaScript", 23, RED2),
-         ("CSS", 11, "#7a1424"), ("Rust", 8, PINK), ("Shell", 5, RED)]
+langs = [("Python", 122, "#ff8a3d"), ("HTML", 78, RED), ("TypeScript", 44, "#b3122e"), ("JavaScript", 27, RED2),
+         ("CSS", 11, "#7a1424"), ("Rust", 11, PINK), ("Shell", 7, RED)]
 photo = pictures("status", r'clip-path="url\(#photo\)"')[0]
 ix = cx - 150  # ID card, 300 wide, centred
 body = ['<defs><linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a0a10"/><stop offset="1" stop-color="#12040a"/></linearGradient>'
@@ -327,7 +327,7 @@ for i, a in enumerate(abilities):
 y += 14
 body.append(f'<line x1="40" y1="{y - 22}" x2="{40 + NARROW}" y2="{y - 22}" stroke="{RED}" stroke-opacity=".35"/>'
             f'<text x="{NX}" y="{y + 4}" class="mono" font-size="13" fill="{MUTED}" letter-spacing="2">PUBLIC REPOSITORIES BY LANGUAGE</text>'
-            f'<text x="{NX}" y="{y + 24}" class="mono" font-size="11" fill="#7a5a60" letter-spacing="1">snapshot 2026-11-12 · live counts on the Repositories card</text>')
+            f'<text x="{NX}" y="{y + 24}" class="mono" font-size="11" fill="#7a5a60" letter-spacing="1">snapshot 2026-12-30 · live counts on the Repositories card</text>')
 y += 52
 bar_w = inner - 150
 for i, (lang, count, colour) in enumerate(langs):
